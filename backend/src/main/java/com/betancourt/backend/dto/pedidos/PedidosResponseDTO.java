@@ -9,6 +9,7 @@ public record PedidosResponseDTO(
         String repuesto,
         Integer cantidad,
         String importancia,
-        String metodopago
+        String metodopago,
+        String EstadoPedido
 ) {
 }

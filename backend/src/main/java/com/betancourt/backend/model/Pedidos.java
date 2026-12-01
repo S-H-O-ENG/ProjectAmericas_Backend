@@ -3,6 +3,7 @@ package com.betancourt.backend.model;
 import java.util.List;
 
 import jakarta.persistence.*;
+import com.betancourt.backend.domain.enums.EstadoPedido;
 
 @Entity
 @Table(name = "pedidos")
@@ -20,7 +21,10 @@ public class Pedidos {
     private Integer cantidad;
     private String importancia;
     private String metodopago;
-    private String estado;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EstadoPedido estado = EstadoPedido.PENDIENTE;
 
     // relacion muchos a muchos entre pedidos y productos, un pedido puede tener
     // muchos productos y un producto puede estar en muchos pedidos, se usa en este
@@ -46,7 +50,7 @@ public class Pedidos {
     }
 
     public Pedidos(Integer idpedido, String nombre, String apellido, String rol, String proveedor, String repuesto,
-            Integer cantidad, String importancia, String metodopago, List<Productos> productos) {
+            Integer cantidad, String importancia, String metodopago, List<Productos> productos, EstadoPedido estado) {
         this.idpedido = idpedido;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -57,9 +61,8 @@ public class Pedidos {
         this.importancia = importancia;
         this.metodopago = metodopago;
         this.productos = productos;
-        this.estado = estado;
+        this.estado = estado != null ? estado : EstadoPedido.PENDIENTE;
     }
-    
 
     public Integer getIdpedido() {
         return idpedido;
@@ -141,15 +144,11 @@ public class Pedidos {
         this.productos = productos;
     }
 
-    public String getEstado() {
+    public EstadoPedido getEstado() {
         return estado;
     }
 
-    public void setEstado(String estado) {
+    public void setEstado(EstadoPedido estado) {
         this.estado = estado;
     }
-
-    
-
-   
 }

@@ -1,5 +1,7 @@
 package com.betancourt.backend.domain.enums;
 
-public class EstadoPedido {
-    
+public enum EstadoPedido {
+    RECIBIDO,
+    CANCELADO,
+    PENDIENTE
 }
