@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
   <img src="./assets/project-americas-banner.jpeg" alt="Project Americas — Inventario, clientes y pedidos" width="100%" />
   <h3><em>Una nueva identidad. Una nueva etapa. El mismo objetivo: llevar la gestión del taller al siguiente nivel.</em></h3>
@@ -87,3 +88,6 @@ El proyecto se encuentra en desarrollo y en una etapa de reconstrucción y evolu
   <br />
   <sub><em>Hecho con dedicación por el equipo de Project Americas.</em></sub>
 </div>
+=======
+# ProyectoBetancourt_Backend
+>>>>>>> feff7acafc7ed1212b9ae97ea03d032e237b826c
