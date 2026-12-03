@@ -25,6 +25,7 @@ public class Usuario {
     @Id //id sirve para indicar que este atributo es el id de la entidad, osea que es el identificador unico de cada registro en la tabla
     @GeneratedValue(strategy = GenerationType.IDENTITY) //generatedvalue sirve para indicar que el valor del id se genera automaticamente, osea que no tenemos que asignarle un valor al id, sino que la base de datos lo hace por nosotros, y el strategy sirve para indicar el tipo de generacion del id, en este caso identity significa que el id se genera automaticamente y es unico para cada registro
     private Integer idusuario; //atributo idusuario es el id de la entidad, osea que es el identificador unico de cada registro en la tabla, y es de tipo integer porque es un numero entero
+    private Integer documento;
     private String nombre; //atributo nombre es el nombre del usuario, y es de tipo string porque es una cadena de caracteres
     private String apellido; //atributo apellido es el apellido del usuario, y es de tipo string porque es una cadena de caracteres
     private String telefono; //atributo telefono es el telefono del usuario, y es de tipo string porque aunque el telefono sean numros no se usan para hacer operaciones y muchas veces tienen codigos de pais y signos, por eso es mejor guaradlos como string
@@ -40,7 +41,7 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(Integer idusuario, String nombre, String apellido, String telefono, String correo,
+    public Usuario(Integer idusuario, Integer documento, String nombre, String apellido, String telefono, String correo,
                    String password, UserRole rol, Boolean activo) {
         this.idusuario = idusuario;
         this.nombre = nombre;
@@ -50,6 +51,7 @@ public class Usuario {
         this.password = password;
         this.rol = rol;
         this.activo = activo;
+        this.documento = documento;
     }
 
     
@@ -122,4 +124,13 @@ public class Usuario {
     public void setActivo(Boolean activo) {
         this.activo = activo;
     }
+
+    public Integer getDocumento() {
+        return documento;
+    }
+
+    public void setDocumento(Integer documento) {
+        this.documento = documento;
+    }
+    
 }
