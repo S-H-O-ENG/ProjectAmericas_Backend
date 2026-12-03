@@ -10,45 +10,37 @@ public class Proveedor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false, length = 20)
-    private String nit;
-
     @Column(nullable = false, length = 100)
-    private String nombre;
+    private String proveedor;
 
-    @Column(length = 30)
+    @Column(nullable = false, length = 30)
     private String telefono;
 
-    @Column(length = 150)
+    @Column(nullable = false, length = 150)
     private String correo;
 
-    @Column(length = 200)
-    private String direccion;
+    @Column(nullable = false, length = 100)
+    private String ciudad;
 
-    @Column(nullable = false)
-    private Boolean estado = true;
+    @Column(nullable = false, length = 20)
+    private String estado = "Activo";
 
     public Proveedor() {}
 
-    public Proveedor(Long id, String nit, String nombre, String telefono, String correo, String direccion, Boolean estado) {
+    public Proveedor(Long id, String proveedor, String telefono, String correo, String ciudad, String estado) {
         this.id = id;
-        this.nit = nit;
-        this.nombre = nombre;
+        this.proveedor = proveedor;
         this.telefono = telefono;
         this.correo = correo;
-        this.direccion = direccion;
+        this.ciudad = ciudad;
         this.estado = estado;
     }
 
-    // Getters y Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public String getNit() { return nit; }
-    public void setNit(String nit) { this.nit = nit; }
-
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getProveedor() { return proveedor; }
+    public void setProveedor(String proveedor) { this.proveedor = proveedor; }
 
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
@@ -56,9 +48,9 @@ public class Proveedor {
     public String getCorreo() { return correo; }
     public void setCorreo(String correo) { this.correo = correo; }
 
-    public String getDireccion() { return direccion; }
-    public void setDireccion(String direccion) { this.direccion = direccion; }
+    public String getCiudad() { return ciudad; }
+    public void setCiudad(String ciudad) { this.ciudad = ciudad; }
 
-    public Boolean getEstado() { return estado; }
-    public void setEstado(Boolean estado) { this.estado = estado; }
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
 }
