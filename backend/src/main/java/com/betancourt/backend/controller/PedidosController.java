@@ -4,7 +4,6 @@ import com.betancourt.backend.dto.pedidos.PedidosRequestDTO;
 import com.betancourt.backend.dto.pedidos.PedidosResponseDTO;
 import com.betancourt.backend.service.PedidosService;
 import java.util.List;
-import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,9 +42,12 @@ public class PedidosController {
     @PatchMapping("/{id}/estado")
     public ResponseEntity<PedidosResponseDTO> actualizarEstado(
             @PathVariable Integer id,
-            @RequestBody Map<String, String> body) {
-        String nuevoEstado = body.get("estado");
-        PedidosResponseDTO actualizado = pedidosService.actualizarEstado(id, nuevoEstado);
-        return ResponseEntity.ok(actualizado);
-    }
+            @RequestBody PedidosRequestDTO request){
+                String nuevoEstado = request.EstadoPedido() != null
+                ? request.EstadoPedido().name()
+                : null;
+                PedidosResponseDTO actualizado = pedidosService.actualizarEstado(id, nuevoEstado);
+                return ResponseEntity.ok(actualizado);
+            }
+        
 }

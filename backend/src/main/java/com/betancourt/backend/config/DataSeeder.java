@@ -32,29 +32,17 @@ public class DataSeeder {
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
             if (usuarioRepository.count() == 3) {
-                Usuario trabajador = new Usuario();
-                trabajador.setNombre("trabajador");
-                trabajador.setApellido("");
-                trabajador.setCorreo("trabajador@betancourt.com");
-                trabajador.setRol(UserRole.TRABAJADOR);
-                trabajador.setActivo(true);
+                Usuario SUPER_ADMIN = new Usuario();
+                SUPER_ADMIN.setNombre("trabajador");
+                SUPER_ADMIN.setApellido("");
+                SUPER_ADMIN.setCorreo("trabajador@betancourt.com");
+                SUPER_ADMIN.setRol(UserRole.SUPER_ADMIN);
+                SUPER_ADMIN.setActivo(true);
 
                 String passwordEncript = encoder.encode("taller12345");
-                trabajador.setPassword(passwordEncript);
+                SUPER_ADMIN.setPassword(passwordEncript);
 
-                usuarioRepository.save(trabajador);
-                System.out.println("Super Admin creado");
-
-                Usuario mecanico = new Usuario();
-                mecanico.setNombre("mecanico");
-                mecanico.setApellido("");
-                mecanico.setCorreo("mecanico@betancourt.com");
-                mecanico.setRol(UserRole.MECANICO);
-                mecanico.setActivo(true);
-
-                mecanico.setPassword(passwordEncript);
-
-                usuarioRepository.save(mecanico);
+                usuarioRepository.save(SUPER_ADMIN);
                 System.out.println("Super Admin creado");
             } else {
                 System.out.println("la bd ya tiene registros");
