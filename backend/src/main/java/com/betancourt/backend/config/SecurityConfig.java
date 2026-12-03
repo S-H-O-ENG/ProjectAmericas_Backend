@@ -1,8 +1,7 @@
 package com.betancourt.backend.config;
 
 import com.betancourt.backend.security.JwtAuthenticationFilter;
-import java.util.List;
-import com.betancourt.backend.security.JwtAuthenticationFilter; 
+import java.util.List; 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -45,7 +44,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
-            // <-- Aquí le decimos a Spring que lea el token JWT antes de validar permisos
+            //aquí le decimos a spting que lea el token JWT antes de validar permisos
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

@@ -5,5 +5,4 @@ public enum UserRole {
     MECANICO,
     ADMINISTRATIVO,
     AUXILIAR,
-    TRABAJADOR
 }
