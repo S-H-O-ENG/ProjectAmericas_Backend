@@ -1,7 +1,6 @@
 package com.betancourt.backend.model;
 
-import java.util.ArrayList;
-import java.util.List;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -17,8 +16,6 @@ public class Productos {
     private Double precio;
     private String estado;
 
-    @OneToMany(mappedBy = "producto")
-    private List<Movimientos> movimientos_Inventario = new ArrayList<>();
 
     public Productos() {
     }
@@ -71,21 +68,4 @@ public class Productos {
         this.estado = estado;
     }
 
-    public List<Movimientos> getMovimientos_Inventario() {
-        return movimientos_Inventario;
-    }
-
-    public void setMovimientos_Inventario(List<Movimientos> movimientos_Inventario) {
-        this.movimientos_Inventario = movimientos_Inventario;
-    }
-
-    public void addMovimiento(Movimientos movimiento) {
-        movimientos_Inventario.add(movimiento);
-        movimiento.setProducto(this);
-    }
-
-    public void removeMovimiento(Movimientos movimiento) {
-        movimientos_Inventario.remove(movimiento);
-        movimiento.setProducto(null);
-    }
 }
