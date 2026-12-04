@@ -31,11 +31,12 @@ public class DataSeeder {
         return args -> {
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-            if (usuarioRepository.count() == 3) {
+            if (usuarioRepository.count() == 0) {
                 Usuario SUPER_ADMIN = new Usuario();
-                SUPER_ADMIN.setNombre("trabajador");
-                SUPER_ADMIN.setApellido("");
-                SUPER_ADMIN.setCorreo("trabajador@betancourt.com");
+                SUPER_ADMIN.setDocumento(10203040);
+                SUPER_ADMIN.setNombre("SUPER");
+                SUPER_ADMIN.setApellido("ADMIN");
+                SUPER_ADMIN.setCorreo("admin@betancourt.com");
                 SUPER_ADMIN.setRol(UserRole.SUPER_ADMIN);
                 SUPER_ADMIN.setActivo(true);
 
@@ -44,6 +45,51 @@ public class DataSeeder {
 
                 usuarioRepository.save(SUPER_ADMIN);
                 System.out.println("Super Admin creado");
+
+                Usuario administrativo = new Usuario();
+                administrativo.setDocumento(10203041);
+                administrativo.setNombre("asistente");
+                administrativo.setApellido("administrativo");
+                administrativo.setCorreo("administrativo@betancourt.com");
+                administrativo.setRol(UserRole.ADMINISTRATIVO);
+                administrativo.setActivo(true);
+
+                
+                administrativo.setPassword(passwordEncript);
+
+                usuarioRepository.save(administrativo);
+                System.out.println("administrativo creado");
+
+                Usuario mecanico = new Usuario();
+                mecanico.setDocumento(10203042);
+                mecanico.setNombre("mecanico");
+                mecanico.setApellido("");
+                mecanico.setCorreo("mecanico@betancourt.com");
+                mecanico.setRol(UserRole.MECANICO);
+                mecanico.setActivo(true);
+
+                
+                mecanico.setPassword(passwordEncript);
+
+                usuarioRepository.save(mecanico);
+                System.out.println("mecanico creado");
+
+                Usuario auxiliar = new Usuario();
+                auxiliar.setDocumento(10203043);
+                auxiliar.setNombre("auxiliar");
+                auxiliar.setApellido("");
+                auxiliar.setCorreo("auxiliar@betancourt.com");
+                auxiliar.setRol(UserRole.AUXILIAR);
+                auxiliar.setActivo(true);
+
+                
+                auxiliar.setPassword(passwordEncript);
+
+                usuarioRepository.save(auxiliar);
+                System.out.println("auxiliar creado");
+
+
+
             } else {
                 System.out.println("la bd ya tiene registros");
             }

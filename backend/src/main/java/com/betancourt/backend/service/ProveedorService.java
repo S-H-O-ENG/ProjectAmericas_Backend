@@ -1,15 +1,14 @@
 package com.betancourt.backend.service;
 
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
-import com.betancourt.backend.dto.proveedor.ProveedorRequestDTO;
-import com.betancourt.backend.dto.proveedor.ProveedorResponseDTO;
 import com.betancourt.backend.model.Proveedor;
 import com.betancourt.backend.repository.ProveedorRepository;
-
-import jakarta.persistence.EntityNotFoundException;
 
 @Service
 public class ProveedorService {
@@ -20,56 +19,52 @@ public class ProveedorService {
         this.proveedorRepository = proveedorRepository;
     }
 
-    public List<ProveedorResponseDTO> listarTodos() {
-        return proveedorRepository.findAll().stream()
-                .map(this::toResponse)
-                .toList();
+    // GET: listar todos
+    public List<Proveedor> listarTodos() {
+        return proveedorRepository.findAll();
     }
 
-    public ProveedorResponseDTO obtenerPorId(Long id) {
-        Proveedor proveedor = proveedorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Proveedor no encontrado: " + id));
-        return toResponse(proveedor);
+    // POST: crear siempre con estado "Activo"
+    public Proveedor crear(Proveedor datos) {
+        Proveedor nuevo = new Proveedor();
+        nuevo.setProveedor(datos.getProveedor().trim());
+        nuevo.setTelefono(datos.getTelefono().trim());
+        nuevo.setCorreo(datos.getCorreo().trim());
+        nuevo.setCiudad(datos.getCiudad().trim());
+        nuevo.setEstado("Activo");
+
+        return proveedorRepository.save(nuevo);
     }
 
-    public ProveedorResponseDTO crear(ProveedorRequestDTO dto) {
-        if (proveedorRepository.existsByNit(dto.nombreEmpresa())) {
-            throw new IllegalArgumentException("Ya existe un proveedor con ese nombre");
+    // PATCH: modificar cualquier campo enviado (proveedor, telefono, correo, ciudad, estado)
+    public Proveedor actualizarPatch(Long id, Map<String, Object> cambios) {
+        Proveedor existente = proveedorRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Proveedor no encontrado"));
+
+        if (cambios.containsKey("proveedor") && cambios.get("proveedor") != null) {
+            existente.setProveedor(cambios.get("proveedor").toString().trim());
+        }
+        if (cambios.containsKey("telefono") && cambios.get("telefono") != null) {
+            existente.setTelefono(cambios.get("telefono").toString().trim());
+        }
+        if (cambios.containsKey("correo") && cambios.get("correo") != null) {
+            existente.setCorreo(cambios.get("correo").toString().trim());
+        }
+        if (cambios.containsKey("ciudad") && cambios.get("ciudad") != null) {
+            existente.setCiudad(cambios.get("ciudad").toString().trim());
+        }
+        if (cambios.containsKey("estado") && cambios.get("estado") != null) {
+            existente.setEstado(cambios.get("estado").toString().trim());
         }
 
-        Proveedor proveedor = new Proveedor();
-        aplicarDatos(proveedor, dto);
-        return toResponse(proveedorRepository.save(proveedor));
+        return proveedorRepository.save(existente);
     }
 
-    public ProveedorResponseDTO actualizar(Long id, ProveedorRequestDTO dto) {
-        Proveedor proveedor = proveedorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Proveedor no encontrado: " + id));
-        aplicarDatos(proveedor, dto);
-        return toResponse(proveedorRepository.save(proveedor));
-    }
-
+    // DELETE: eliminar por id
     public void eliminar(Long id) {
         if (!proveedorRepository.existsById(id)) {
-            throw new EntityNotFoundException("Proveedor no encontrado: " + id);
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Proveedor no encontrado");
         }
         proveedorRepository.deleteById(id);
-    }
-
-    private void aplicarDatos(Proveedor proveedor, ProveedorRequestDTO dto) {
-        proveedor.setNombre(dto.nombreEmpresa());
-        proveedor.setTelefono(dto.telefonoContacto());
-        proveedor.setCorreo(dto.correoContacto());
-    }
-
-    private ProveedorResponseDTO toResponse(Proveedor proveedor) {
-        Integer idProveedor = proveedor.getId() == null ? null : Math.toIntExact(proveedor.getId());
-        return new ProveedorResponseDTO(
-                idProveedor,
-                proveedor.getNombre(),
-                proveedor.getTelefono(),
-                proveedor.getCorreo(),
-                null
-        );
     }
 }
