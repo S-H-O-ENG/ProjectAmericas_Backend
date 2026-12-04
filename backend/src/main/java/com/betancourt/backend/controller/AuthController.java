@@ -1,6 +1,7 @@
 // Dirección del paquete donde se ubica este controlador web dentro de la estructura del proyecto
 package com.betancourt.backend.controller;
 
+import java.security.SecureRandom;
 // Importaciones de librerías nativas de Java para manejar estructuras de datos y valores opcionales
 import java.util.HashMap; // Permite crear estructuras de clave-valor para armar el JSON de respuesta
 import java.util.Map; // Interfaz estándar que respalda al HashMap
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping; // Define la ruta
 import org.springframework.web.bind.annotation.RestController; // Indica que la clase es un controlador REST que devuelve datos directos (JSON)
 
 import com.betancourt.backend.dto.LoginRequest; // El molde DTO para capturar de forma limpia el correo y contraseña del login
+import com.betancourt.backend.dto.RecuperarRequest;
 import com.betancourt.backend.model.Usuario; // La entidad Usuario mapeada a la tabla de la base de datos
 import com.betancourt.backend.repository.UsuarioRepository; // El repositorio para hacer consultas automáticas en PostgreSQL
 import com.betancourt.backend.security.JwtService; // El servicio personalizado para generar y validar los tokens JWT
@@ -27,6 +29,9 @@ import com.betancourt.backend.security.JwtService; // El servicio personalizado 
 @CrossOrigin(origins = "http://localhost:5173") // Configura CORS para permitir que tu app de React (en el puerto 3000)
                                                 // se comunique sin bloqueos
 public class AuthController {
+
+     private static final String CARACTERES = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    private final SecureRandom random = new SecureRandom();
 
     @Autowired // Inyección de dependencias: conecta automáticamente el repositorio de usuarios
                // para poder buscar en la BD
@@ -89,5 +94,38 @@ public class AuthController {
         // el programa no explota (gracias al Optional), sino que devuelve un error HTTP
         // 401 (Unauthorized) ordenado y limpio
         return ResponseEntity.status(401).body("Correo o contraseña incorrectos");
+    }
+
+ @PostMapping("/recuperar")
+    public ResponseEntity<?> recuperar(@RequestBody RecuperarRequest request) {
+
+        if (request.cedula() == null) {
+            return ResponseEntity.badRequest().body("La cédula es obligatoria");
+        }
+
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByDocumento(request.cedula());
+
+        if (usuarioOpt.isEmpty()) {
+            return ResponseEntity.status(404).body("No existe un usuario con esa cédula");
+        }
+
+        Usuario usuario = usuarioOpt.get();
+
+        // Generamos una contraseña aleatoria de 10 caracteres
+        StringBuilder sb = new StringBuilder(10);
+        for (int i = 0; i < 10; i++) {
+            sb.append(CARACTERES.charAt(random.nextInt(CARACTERES.length())));
+        }
+        String nueva = sb.toString();
+
+        // Guardamos solo el hash BCrypt en la base de datos
+        usuario.setPassword(passwordEncoder.encode(nueva));
+        usuarioRepository.save(usuario);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("correo", usuario.getCorreo());
+        response.put("nuevaPassword", nueva);
+
+        return ResponseEntity.ok(response);
     }
 }

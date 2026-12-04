@@ -15,4 +15,5 @@ import org.springframework.data.jpa.repository.JpaRepository; //importacion de l
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
     Optional<Usuario> findByCorreo(String correo);
+    Optional<Usuario> findByDocumento(Integer documento);
 }
